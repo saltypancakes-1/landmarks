@@ -59,3 +59,11 @@ Regenerate the contact sheets with:
 ```sh
 bun run sheet --terrain --branch-diff --out review/dc-union-station-refinement
 ```
+
+The full catalog build passed from an isolated checkout of this revision
+(2,843 placements / 3,299 model files). The checkout includes two Git commits,
+so history validation is explicitly partial rather than a full-history rebuild.
+Headless Chromium checks passed for all five model types: loaded 3D viewer,
+creator/AI credits, source links, downloads, night switching, and Union Station's
+High/Low LOD selector. Shared placements are separately covered by catalog and
+terrain checks. `git diff --check` passes.
