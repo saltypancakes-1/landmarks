@@ -1,0 +1,13 @@
+{
+  "id": "dc-columbus-bowl-fountain-east",
+  "name": "Columbus Plaza East Bowl Fountain",
+  "model": "dc-columbus-bowl-fountain",
+  "place": "washington-area",
+  "lng": -77.0058908,
+  "lat": 38.8965952,
+  "bearing": 0,
+  "minzoom": 17,
+  "replaces": [
+    "way/911650912"
+  ]
+}

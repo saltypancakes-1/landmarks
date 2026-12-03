@@ -1,0 +1,12 @@
+{
+  "id": "dc-freedom-bell",
+  "name": "American Legion Freedom Bell",
+  "model": "dc-freedom-bell",
+  "place": "washington-area",
+  "lng": -77.0065333,
+  "lat": 38.8965674,
+  "bearing": 15.8,
+  "elevation": 0,
+  "minzoom": 17,
+  "replaces": []
+}

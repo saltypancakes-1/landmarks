@@ -1,0 +1,12 @@
+{
+  "id": "dc-columbus-flagpole",
+  "name": "Columbus Plaza American Flagpole",
+  "model": "dc-columbus-flagpole",
+  "place": "washington-area",
+  "lng": -77.0064768,
+  "lat": 38.8967223,
+  "bearing": 15.8,
+  "elevation": 0,
+  "minzoom": 17,
+  "replaces": []
+}

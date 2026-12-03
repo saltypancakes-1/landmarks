@@ -1,0 +1,14 @@
+{
+  "id": "dc-columbus-bowl-fountain",
+  "name": "Columbus Plaza West Bowl Fountain",
+  "model": "dc-columbus-bowl-fountain",
+  "place": "washington-area",
+  "lng": -77.0070624,
+  "lat": 38.896855,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 17,
+  "replaces": [
+    "way/911650913"
+  ]
+}

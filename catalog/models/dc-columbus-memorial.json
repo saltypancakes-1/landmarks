@@ -1,0 +1,101 @@
+{
+  "id": "dc-columbus-memorial",
+  "file": "models/dc-columbus-memorial.glb",
+  "source": "generators/dc-columbus-memorial.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "fountain",
+  "tags": [
+    "historic",
+    "columbus-plaza"
+  ],
+  "reviewStatus": "draft",
+  "description": "Columbus Memorial Fountain. Original procedural abstraction from the supplied open photographs; secondary dimensions are photo estimates.",
+  "credits": [
+    {
+      "name": "Salty Pancakes",
+      "kind": "person",
+      "github": "saltypancakes-1",
+      "role": "creator"
+    },
+    {
+      "name": "OpenAI Codex",
+      "kind": "ai",
+      "model": "GPT-6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/129914437",
+      "author": "VeggieGarden",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/27509990",
+      "author": "Ingfbruno",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13305218",
+      "author": "Louis Saint-Gaudens, sculptor; Wikipedia Saves Public Art, photographer",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13305830",
+      "author": "Louis Saint-Gaudens, sculptor; Wikipedia Saves Public Art, photographer",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39680446",
+      "author": "Smash the Iron Cage",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15959128",
+      "author": "Wknight94",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/28230907",
+      "author": "T. H. Kelly",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/80132502",
+      "author": "NPS Photo",
+      "license": "Public Domain"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95157000",
+      "author": "Sonialove123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/26742852",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "User-supplied Union Station / Columbus Plaza photo reference",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/51910489",
+      "author": "Anupam Kumar Singh",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NPS Columbus Plaza cultural landscape",
+      "url": "https://home.nps.gov/articles/600242.htm",
+      "author": "National Park Service"
+    }
+  ]
+}

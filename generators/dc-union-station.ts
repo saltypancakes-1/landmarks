@@ -13,16 +13,22 @@
  * limestone wings; six rooftop allegorical figures; barrel roof and long
  * rear concourse. SAH DC-01-CH10 describes the 626ft vaulted loggia.
  * HABS WashingtonUnionStation1974.jpg (NPS, public domain) identified as
- * photo reference but download unavailable: photographic review pending.
+ * initial reference; the user subsequently supplied licensed Commons images.
+ * Refinement photos: Commons page IDs 13305218, 13305830 (Wikipedia Saves
+ * Public Art, CC BY 2.0), 27509990 (Ingfbruno, CC BY-SA 3.0), and
+ * 129914437 (VeggieGarden, CC BY-SA 4.0), supplied inline December 2026.
+ * Attic, six engaged columns, eagle wings and robes follow these views.
+ * Ornament dimensions and attic height 34.7m are photo-scaled estimates.
  * Arch widths, mouldings, fenestration, sculpture silhouettes and rear
  * service details are estimates. No commercial imagery used. Separate
  * parking garage, track sheds and Columbus Fountain are not modeled.
  */
-import { Part } from './mesh'
+import { Part, writeGlb } from './mesh'
+import { figure, eagle, ellipsoid } from './union-sculpture'
 import { PALETTE, finish } from './palette'
 import { block, rect, walls, cap, panel, archPanel, lathe, save, type XY } from './chi-merchandise-mart'
 
-function build() {
+function build(detail=false) {
   const stone = new Part(), trim = new Part(), roof = new Part(), win = new Part()
   const box = (p: Part, x0:number,y0:number,x1:number,y1:number,z0:number,z1:number) => block(p,p,rect(x0,y0,x1,y1),z0,z1,0)
   // Arcaded screen with a genuinely open passage and deep intrados.
@@ -81,27 +87,54 @@ function build() {
       archPanel(win,[a,-52],[b,-52],x-a-1.6,x-a+1.6,.6,9,.08,8)
     }
     box(trim,a-.2,-59.2,b+.2,-56,16.9,17.7)
-    box(stone,a,-59,b,-56.3,17.7,19.1)
+    if(!detail) box(stone,a,-59,b,-56.3,17.7,19.1)
     box(trim,a-.3,-59.3,b+.3,-56,19.1,19.6)
   }
   // Three giant entry arches and heavy attic, distinct from the barrel behind.
   box(stone,-28,-53,32,-45,0,27)
-  for(const x of [-18,2,22]) {
-    arcade(x,-64,13.2,13,28,3.4,5)
-    archPanel(win,[-28,-53],[32,-53],x+28-5,x+28+5,.3,13,.08,12)
+  box(stone,-28,-64,-18.4,-59,0,26.8)
+  box(stone,20.04,-64,32,-59,0,26.8)
+  for(const x of [-11.975,.864,13.66]) {
+    arcade(x,-64,10.8,16.3,26.8,1.05,5)
+    archPanel(win,[-28,-53],[32,-53],x+28-5,x+28+5,.3,16.3,.08,12)
     for(const dx of [-5.5,5.5]) box(trim,x+dx-.25,-53.2,x+dx+.25,-52.7,0,13)
   }
-  box(trim,-28.5,-64.4,32.5,-58.6,26.8,28.2)
-  box(stone,-28,-64,32,-58,28.2,30.3)
-  box(trim,-28.4,-64.4,32.4,-57.7,30.3,30.9)
-  for(const x of [-26,-20,-6,10,24,30]) {
-    box(trim,x-.9,-62.5,x+.9,-60.7,30.9,31.7)
-    // Deliberately abstract allegorical figures, not invented sculptural detail.
-    lathe(trim,x,-61.6,[[.75,31.7],[.55,33.6],[.75,34.2],[.4,34.5],[.4,35.1],[0,35.4]],6)
+  // Photo correction: sculpture sits against the attic, not on its roof.
+  box(trim,-28.5,-64.4,32.5,-58.6,25.8,27.2)
+  box(stone,-28,-64,32,-58,27.2,34.2)
+  box(trim,-28.4,-64.4,32.4,-57.7,34.2,34.7)
+  const axes=[-25.14,-18.4,-5.55,7.28,20.04,26.64]
+  for(const [i,x] of axes.entries()) {
+    box(trim,x-1.15,-65.7,x+1.15,-63.5,26.8,27.5)
+    figure(trim,x,-65,27.5,5.7,i,detail)
+    // Six engaged Ionic columns, aligned with the sculptural plinths.
+    lathe(trim,x,-64.35,[[0,0],[1.04,0],[1.04,.45],[.8,.7],[.68,22.9],[.95,23.1],[.95,23.7],[0,23.7]],detail?20:8)
+    box(trim,x-1.15,-65.5,x+1.15,-63.4,23.7,24.3)
+    if(detail){
+      for(const dx of [-.8,.8]) ellipsoid(trim,[x+dx,-65.1,23.4],[.42,.25,.42],10,6)
+      for(let f=0;f<10;f++){
+        const a=Math.PI+f*Math.PI/9
+        lathe(trim,x+.68*Math.cos(a),-64.35+.68*Math.sin(a),[[.065,.8],[.065,22.8]],6)
+      }
+      box(trim,x-1.5,-66,x+1.5,-63.4,25.5,26.1)
+    }
   }
-  for(const x of [-26,-8,12,30]) {
-    box(trim,x-.65,-65.1,x+.65,-63.8,0,26.8)
-    box(trim,x-1,-65.4,x+1,-63.6,24.5,25.5)
+  // Four eagle silhouettes at the carriage-pavilion attic, seen in the wide photo.
+  for(const x of [-89,-79,82,92]){
+    box(trim,x-.7,-61.7,x+.7,-60.2,23.5,24)
+    eagle(trim,x,-61,24,2.4,detail)
+  }
+  if(detail) {
+    for(let x=-27;x<32;x+=1.3)box(trim,x,-64.65,x+.55,-64,25.1,25.7)
+    // Rectangular upper windows and open balustrades above the wing arcades.
+    for(const [a,b] of [[-74,-28],[32,77]]){
+      const pitch=(b-a)/7
+      for(let i=0;i<7;i++){
+        const x=a+(i+.5)*pitch
+        panel(win,[a,-58.8],[b,-58.8],x-a-1.8,x-a+1.8,13.4,15.7,.04)
+      }
+      for(let x=a+.7;x<b;x+=1.5)lathe(trim,x,-58.2,[[.22,18],[.16,18.3],[.27,18.6],[.14,19],[.24,19.1]],6)
+    }
   }
   // Side elevations: long Roman-window rhythm and three horizontal courses.
   for(const [a,b] of [[[98,2],[98,-48]],[[-95,-48],[-95,2]]] as [XY,XY][]) {
@@ -113,4 +146,11 @@ function build() {
   }
   return [{part:stone,material:finish('station-limestone',0xd8d0bc)},{part:trim,material:PALETTE.trim},{part:roof,material:PALETTE.roof},{part:win,material:PALETTE.window}]
 }
-if(import.meta.main) await save('dc-union-station','Washington Union Station',[38.89760787,-77.00616855],15.8,build(),6500)
+if(import.meta.main) {
+ await save('dc-union-station','Washington Union Station',[38.89760787,-77.00616855],15.8,build(),6500)
+ const parts=build(true), glb=writeGlb('Washington Union Station',parts,{anchor:[38.89760787,-77.00616855],bearing:15.8})
+ const tris=parts.reduce((s,p)=>s+p.part.triangles,0)
+ if(tris>40000||glb.length>1500000)throw Error(`Detail budget ${tris}/${glb.length}`)
+ await Bun.write('models/dc-union-station.detail.glb',glb)
+ console.log(`Detail: ${tris} triangles / ${glb.length} bytes`)
+}

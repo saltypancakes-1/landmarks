@@ -1,0 +1,14 @@
+{
+  "id": "dc-columbus-memorial",
+  "name": "Columbus Memorial Fountain",
+  "model": "dc-columbus-memorial",
+  "place": "washington-area",
+  "lng": -77.006575,
+  "lat": 38.896456,
+  "bearing": 15.8,
+  "elevation": 0,
+  "minzoom": 17,
+  "replaces": [
+    "way/917185269"
+  ]
+}
